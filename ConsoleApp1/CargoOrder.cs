@@ -7,19 +7,13 @@ public class CargoOrder
     public int CustomerId { get; set; }
     public int CourierId { get; set; }
     public double TotalCost { get; set; }
-    public OrderStatus Status { get; set; }
+    public OrderStatus Status { get; private set; }
     public DateTime CreatedAt { get; set; }
-
-    public CargoOrder()
-    {
-        Id = ++ID;
-    }
-
+    
     public void UpdateStatus(OrderStatus newStatus)
     { if ((Status == OrderStatus.Cancelled) || Status == OrderStatus.Delivered)
         {
-            Console.WriteLine("Cannot update status of a cancelled or delivered order.");
-            return;
+            throw new InvalidOperationException("Cannot update status of a cancelled or delivered order.");
         }
         Status = newStatus;
     }
